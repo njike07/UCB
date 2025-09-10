@@ -1,0 +1,7 @@
+{
+  "name": "mobile-vente",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
