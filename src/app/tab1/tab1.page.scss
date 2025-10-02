@@ -1,0 +1,30 @@
+.text-center {
+  text-align: center;
+}
+
+ion-card {
+  margin: 10px;
+  border-radius: 12px;
+}
+
+ion-card-content h2 {
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+}
+
+ion-card-content p {
+  margin: 5px 0 0 0;
+  color: var(--ion-color-medium);
+  font-size: 0.9em;
+}
+
+ion-button[expand="block"] {
+  margin: 8px 0;
+  --border-radius: 8px;
+}
+
+ion-grid {
+  padding: 0;
+}

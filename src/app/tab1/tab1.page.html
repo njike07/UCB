@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Tab 1
+      Tableau de Bord
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,9 +9,72 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">Tableau de Bord</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <!-- Statistiques du jour -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6">
+        <ion-card>
+          <ion-card-content class="text-center">
+            <h2>{{ statistiques.nombreVentes }}</h2>
+            <p>Ventes aujourd'hui</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      <ion-col size="6">
+        <ion-card>
+          <ion-card-content class="text-center">
+            <h2>{{ statistiques.chiffreAffaires | currency:'XOF':'symbol':'1.0-0' }}</h2>
+            <p>Chiffre d'affaires</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Actions rapides -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Actions rapides</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" fill="outline" routerLink="/tabs/vente">
+        <ion-icon name="card" slot="start"></ion-icon>
+        Nouvelle vente
+      </ion-button>
+      
+      <ion-button expand="block" fill="outline" routerLink="/tabs/clients">
+        <ion-icon name="people" slot="start"></ion-icon>
+        Gérer les clients
+      </ion-button>
+      
+      <ion-button expand="block" fill="outline" (click)="exporterJournee()">
+        <ion-icon name="download" slot="start"></ion-icon>
+        Exporter la journée
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Dernières ventes -->
+  <ion-card *ngIf="ventesJour.length > 0">
+    <ion-card-header>
+      <ion-card-title>Dernières ventes</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let vente of ventesJour.slice(0, 5)">
+          <ion-label>
+            <h3>{{ vente.client?.nom || 'Client inconnu' }}</h3>
+            <p>{{ vente.numero_doc }} - {{ vente.date | date:'short' }}</p>
+          </ion-label>
+          <ion-note slot="end">
+            {{ vente.total_ttc | currency:'XOF':'symbol':'1.0-0' }}
+          </ion-note>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

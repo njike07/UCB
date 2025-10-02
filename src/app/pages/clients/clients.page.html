@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Clients</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-searchbar 
+    [(ngModel)]="searchTerm" 
+    (ionInput)="filterClients()" 
+    placeholder="Rechercher un client...">
+  </ion-searchbar>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="ajouterClient()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-list>
+    <ion-item *ngFor="let client of filteredClients" button>
+      <ion-label>
+        <h2>{{ client.nom }}</h2>
+        <p>Code: {{ client.code }} | Type: {{ client.type }}</p>
+        <p *ngIf="client.telephone">{{ client.telephone }}</p>
+      </ion-label>
+      <ion-badge slot="end" [color]="client.type === 'VIP' ? 'gold' : 'medium'">
+        {{ client.type }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <ion-item *ngIf="filteredClients.length === 0">
+    <ion-label>
+      <p>Aucun client trouvé</p>
+    </ion-label>
+  </ion-item>
+</ion-content>
